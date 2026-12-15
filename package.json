@@ -32,11 +32,13 @@
   "lint-staged": {
     "docs/**/*.md": "markdownlint-cli2 --fix"
   },
+  "//": "overrides: linkinator 8.1.0 (latest) declares glob ^13 and markdownlint's micromark-extension-math 3.1.0 declares katex ^0.16; no release of either reaches the patched glob 14.0.6 / katex 0.18.2, so range keys lift only the vulnerable copies (glob 14 also pulls minimatch 11). Drop an entry once the parent updates.",
   "overrides": {
     "smol-toml": ">=1.7.1",
     "sharp": "$sharp",
     "glob@<14.0.6": "^14.0.8",
-    "minimatch@>=7.0.0 <11.0.10": "^11.0.10"
+    "minimatch@>=7.0.0 <11.0.10": "^11.0.10",
+    "katex@<0.18.2": "^0.18.2"
   },
   "devDependencies": {
     "husky": "^9.1.7",
